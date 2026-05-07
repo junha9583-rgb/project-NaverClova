@@ -1,0 +1,220 @@
+@charset "UTF-8";
+@import url("common.css");
+
+#visual {
+  position: relative;
+  height: 550px;
+  overflow: hidden;
+  background: url(../img/main_lamp.jpg) no-repeat center bottom / cover;
+}
+/* 'overflow: hidden;' = 흘러넘친 콘텐츠를 숨김(like 클리핑마스크) */
+
+#visual video {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+}
+/* video는 img와 마찬가지로 인라인요소 */
+/* 동영상 파일 중앙정렬 공식 */
+/* 'left: 50%;' = 부모요소(visual) 크기 기준 왼쪽으로 50%(반) 이동 */
+/* 'transform: translateX(-50%);' = 본인크기의 50%만큼을 X축의 음수방향(-)으로 이동 */
+
+#visual .text-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+/* video태그랑 같이 absolute이나 나중에 작성한 내용이라 알아서 위에 보임 */
+
+#visual .text-box h2 {
+  font-size: 3em;
+  letter-spacing: -2px;
+  word-spacing: 2px;
+  line-height: 1.2;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+#visual .text-box h2 b {
+  font-family: BaseB;
+}
+
+/* main */
+
+#main [class $= inner] {
+  padding: 100px 0;
+}
+
+#main .text-box {
+  text-align: center;
+  letter-spacing: -1px;
+  word-spacing: 1px;
+}
+
+#main h2 {
+  font-size: 2.8em;
+  font-family: EnB;
+}
+
+#main h2 + p {
+  margin-top: 20px;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+/* line-height : 2~3줄(1.4~1.6), 4줄 이상(1.6~) */
+
+#main h3 {
+  font-size: 1.5em;
+  font-family: BaseB;
+  letter-spacing: -1px;
+}
+
+#main h3 + p {
+  margin-top: 15px;
+  letter-spacing: -1px;
+  word-spacing: 1px;
+  line-height: 1.4;
+}
+
+/* cont-1 */
+
+#main .cont-1 .list {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+  text-align: center;
+}
+
+#main .cont-1 li {
+  width: 20%;
+}
+
+#main .cont-1 .img-wrap {
+  height: 100px;
+  margin-bottom: 30px;
+  background: no-repeat center / contain;
+}
+
+#main .cont-1 li:nth-child(1) .img-wrap {
+  background-image: url(../img/img_ai01.png);
+}
+
+#main .cont-1 li:nth-child(2) .img-wrap {
+  background-image: url(../img/img_ai02.png);
+}
+
+#main .cont-1 li:nth-child(3) .img-wrap {
+  background-image: url(../img/img_ai03.png);
+}
+
+#main .cont-1 li:nth-child(4) .img-wrap {
+  background-image: url(../img/img_ai04.png);
+}
+
+/* cont-2 */
+
+#main .cont-2 {
+  background-color: #eee;
+}
+
+#main .cont-2-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#main .cont-2 .text-box {
+  width: 32%;
+  text-align: left;
+}
+/* 'flex-grow'로 처리할 수 있지만 값이 애매하므로 width(%)로 처리 */
+
+#main .cont-2 .list {
+  width: 60%;
+  display: flex;
+  justify-content: space-between;
+}
+
+#main .cont-2 li {
+  width: 48%;
+  padding: 35px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+#main .cont-2 .img-wrap {
+  width: 95px;
+  height: 100px;
+  margin-bottom: 30px;
+  background: url(../img/sp_svg_icon.png) no-repeat;
+}
+
+#main .cont-2 li:nth-child(1) .img-wrap {
+  background-position: -152px 0;
+}
+
+#main .cont-2 li:nth-child(2) .img-wrap {
+  background-position: -242px 0;
+}
+
+#main .cont-2 h3 + p {
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* cont-3 */
+
+#main .cont-3 {
+  background: url(../img/blog_pc.png) no-repeat center / cover;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+}
+
+/* cont-4 */
+
+#main .cont-4 .list {
+  display: flex;
+  justify-content: space-between;
+}
+
+#main .cont-4 .text-box {
+  padding: 30px 15px;
+}
+
+#main .cont-4 h3 {
+  letter-spacing: -2px;
+  word-spacing: 1px;
+}
+
+#main .cont-4 h3 + p {
+  text-align: justify;
+  letter-spacing: -1px;
+  line-height: 1.5;
+}
+
+#main .cont-4 article {
+  width: 32%;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+/* 'overflow: hidden;' : 이미지(콘텐츠)가 넘친 만큼은 숨김(for border) */
+
+#main .cont-4 .img-wrap img {
+  display: block;
+  width: 100%;
+}
+
+#main .cont-4 article {
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+#main .cont-4 article:hover {
+  transform: translateY(-10px);
+  /* transform: scale(1.05); */
+}
